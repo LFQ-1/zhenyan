@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>阵眼：打开 GitHub 仓库</title>
+<title>阵眼：下载和操作指南</title>
 <script>
 const REPO = "yidijimao233/zhenyan";
 </script>
@@ -26,6 +26,11 @@ const REPO = "yidijimao233/zhenyan";
   a.go:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .main-go { background: var(--green); color: #fff; }
   .side-go { background: #fff; color: var(--green); }
+  .notes { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; padding: 18px 22px; margin: 0 0 16px; }
+  .notes h2 { margin: 0 0 8px; font-size: 21px; }
+  .notes ol { margin: 0; padding-left: 1.4em; color: var(--soft); }
+  .notes li { margin: 4px 0; }
+  .notes b { color: var(--ink); }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .pair a.go { padding: 14px 6px; }
   figure { margin: 32px 0 0; }
@@ -41,11 +46,26 @@ const REPO = "yidijimao233/zhenyan";
   <h1>阵眼</h1>
   <p class="lead">选一张部落冲突回放截图，认出整套阵型，再替你摆进游戏。目前只开放安卓平板。<br><b>免费，随便用。觉得有用，点个 Star 鼓励我一下。</b></p>
 
+  <section class="notes">
+    <h2>用之前先看</h2>
+    <ol>
+      <li><b>有封号风险。</b>游戏对脚本有限制，风险请自我把控。</li>
+      <li><b>只有安卓平板能摆，</b>手机上只能识别。只认 19 本。</li>
+      <li><b>摆到哪一格由你选，</b>选中的那格会先被清空，别选正在用的。</li>
+      <li><b>它不替你保存。</b>摆完对着原图看一遍，再自己点“稍后完成”。</li>
+      <li><b>摆的时候别碰屏幕。</b>没摆完就停下的，别保存。</li>
+      <li><b>特别大的场景摆不了。</b>清明、水墨、皮影、青云、大秦以外的皮肤，容易认错。</li>
+    </ol>
+  </section>
+
   <div class="cards">
     <section class="card">
       <h2>下载安装包</h2>
-      <p>打开后找到 <b>Assets</b>，点名字以 <b>.apk</b> 结尾的那个。不用注册。要安卓 11 以上的平板。</p>
-      <a class="go main-go" id="get" data-to="/releases/latest" target="_blank" rel="noopener">去下载</a>
+      <p>打开后找到 <b>Assets</b>，点名字以 <b>.apk</b> 结尾的那个，约 144 MB，不用注册。要安卓 11 以上的平板。<br>现在是 0.4 测试版，用到<b>北京时间 2027 年 1 月 3 日 20:00</b> 为止，之后要换新版。</p>
+      <div class="pair">
+        <a class="go main-go" id="get" data-to="/releases/latest" target="_blank" rel="noopener">去下载</a>
+        <a class="go side-go" data-to="#readme" target="_blank" rel="noopener">看操作指南</a>
+      </div>
     </section>
     <section class="card" id="star">
       <h2 id="ask" aria-live="polite">点个 Star 鼓励我一下</h2>
