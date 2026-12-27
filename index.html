@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阵眼：打开 GitHub 仓库</title>
+<script>
+// 仓库改名只改这一行：GitHub 用户名/仓库名
+const REPO = "yidijimao233/zhenyan";
+</script>
+<style>
+  :root { --green: #3f6b4f; --ink: #1d2a22; --soft: #5d6b62; --line: #d5ddd7; --paper: #f4f6f3; --gold: #c98a16; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { margin: 0; font-size: 34px; line-height: 1.2; }
+  .lead { margin: 8px 0 28px; color: var(--soft); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card h2 { margin: 0 0 6px; font-size: 21px; }
+  .card p { margin: 0 0 20px; color: var(--soft); flex: 1; }
+  .card b, .lead b { color: var(--ink); }
+  .thanks #star { border: 2px solid var(--gold); padding: 21px; background: #fffaf0; }
+  .thanks #go-star { background: var(--gold); border-color: var(--gold); color: #1d2a22; }
+  .thanks #get { background: #fff; color: var(--green); }
+  a.go { display: block; text-align: center; text-decoration: none; font-weight: 600; font-size: 18px; padding: 14px; border-radius: 8px; border: 2px solid var(--green); }
+  a.go:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .main-go { background: var(--green); color: #fff; }
+  .side-go { background: #fff; color: var(--green); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pair a.go { padding: 14px 6px; }
+  figure { margin: 32px 0 0; }
+  figure svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; }
+  .url { margin-top: 24px; font-size: 15px; color: var(--soft); overflow-wrap: anywhere; }
+  .url a { color: var(--green); }
+  @media (max-width: 640px) { main { padding-top: 28px; } h1 { font-size: 28px; } .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>阵眼</h1>
+  <p class="lead">选一张部落冲突回放截图，认出整套阵型，再替你摆进游戏。目前只开放安卓平板。<br><b>安装包即将开放下载，免费。感兴趣的话，点个 Star 鼓励我一下。</b></p>
+
+  <div class="cards">
+    <section class="card">
+      <h2>先看操作指南</h2>
+      <p>安装包还没开放下载。登录后点仓库右上角的 <b>Watch</b> → <b>Custom</b>，勾上 <b>Releases</b>，放出来时会通知你。</p>
+      <a class="go main-go" id="get" data-to="" target="_blank" rel="noopener">打开操作指南</a>
+    </section>
+    <section class="card" id="star">
+      <h2 id="ask" aria-live="polite">点个 Star 鼓励我一下</h2>
+      <p>打开仓库，点 <b>☆ Star</b>。电脑上在右上角，手机上在仓库简介下面。要先登录 GitHub，没有账号就先注册，免费，用邮箱就行。</p>
+      <div class="pair">
+        <a class="go side-go" href="https://github.com/signup">注册 GitHub</a>
+        <a class="go side-go" id="go-star" data-to="">去点 Star</a>
+      </div>
+    </section>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 860 300" role="img" aria-label="仓库页面示意：Star 在右上角，Releases 在右侧栏" font-family="sans-serif">
+      <rect width="860" height="52" fill="#24292f"/>
+      <circle cx="30" cy="26" r="11" fill="#fff"/>
+      <text id="name" x="54" y="32" fill="#fff" font-size="16"></text>
+      <g fill="#e9edea">
+        <rect x="24" y="76" width="210" height="18" rx="4"/>
+        <rect x="24" y="118" width="560" height="26" rx="5"/><rect x="24" y="152" width="560" height="26" rx="5"/>
+        <rect x="24" y="186" width="560" height="26" rx="5"/><rect x="24" y="220" width="560" height="26" rx="5"/>
+        <rect x="620" y="118" width="180" height="12" rx="4"/><rect x="620" y="138" width="140" height="12" rx="4"/>
+      </g>
+      <rect x="716" y="68" width="120" height="34" rx="7" fill="#fff" stroke="#c98a16" stroke-width="3"/>
+      <text x="776" y="91" text-anchor="middle" font-size="16" font-weight="600" fill="#1d2a22">☆ Star</text>
+      <text x="700" y="91" text-anchor="end" font-size="16" font-weight="600" fill="#a06c0c">点这里 →</text>
+      <rect x="612" y="176" width="224" height="66" rx="7" fill="#fff" stroke="#3f6b4f" stroke-width="3"/>
+      <text x="628" y="204" font-size="16" font-weight="600" fill="#1d2a22">Releases</text>
+      <text x="628" y="228" font-size="14" fill="#5d6b62">安装包以后放在这里</text>
+      <text x="724" y="270" text-anchor="middle" font-size="16" font-weight="600" fill="#3f6b4f">↑ 以后从这里下载</text>
+    </svg>
+    <figcaption>电脑上打开仓库的样子（示意图）。</figcaption>
+  </figure>
+
+  <p class="url">按钮打不开时，把这个地址复制到浏览器：<br><a id="plain" data-to=""></a></p>
+</main>
+<script>
+  const home = "https://github.com/" + REPO;
+  document.querySelectorAll("[data-to]").forEach(a => { a.href = home + a.dataset.to; });
+  // 点了下载：下载页另开一页，这一页留着，请他顺手点个 Star。不点也照样能下
+  document.getElementById("get").addEventListener("click", () => {
+    document.body.classList.add("thanks");
+    document.getElementById("ask").textContent = "指南开好了，顺手点个 Star？";
+    document.getElementById("star").scrollIntoView({ block: "center" });
+  });
+  document.getElementById("plain").textContent = home;
+  document.getElementById("name").textContent = REPO.replace("/", " / ");
+</script>
+</body>
+</html>
