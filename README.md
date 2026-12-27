@@ -6,6 +6,10 @@
 
 **免费，随便用。觉得有用，点右上角的 ☆ Star 鼓励我一下。**
 
+[![实机演示，点开看视频](demo-video.jpg)](https://yidijimao233.github.io/zhenyan/demo.mp4)
+
+*平板实机录屏，66 秒，没有声音。点图播放。*
+
 ## 用之前先看
 
 1. **有封号风险。** 游戏对脚本有限制，风险请自我把控。
@@ -94,6 +98,10 @@ gradle assembleDebug             # 要先设好 ANDROID_HOME
 **It's free to use. If you find it useful, a ☆ Star at the top right would be a nice encouragement.**
 
 The app itself is only in Chinese for now, so buttons are shown below in Chinese with a translation.
+
+[![Demo on a real tablet, click to watch](demo-video.jpg)](https://yidijimao233.github.io/zhenyan/demo.mp4)
+
+*Screen recording on a real tablet, 66 seconds, no sound. Click the picture to play.*
 
 ## Read this first
 
