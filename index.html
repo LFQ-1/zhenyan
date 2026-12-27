@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>阵眼：打开 GitHub 仓库</title>
 <script>
-// 仓库改名只改这一行：GitHub 用户名/仓库名
 const REPO = "yidijimao233/zhenyan";
 </script>
 <style>
@@ -40,13 +39,13 @@ const REPO = "yidijimao233/zhenyan";
 <body>
 <main>
   <h1>阵眼</h1>
-  <p class="lead">选一张部落冲突回放截图，认出整套阵型，再替你摆进游戏。目前只开放安卓平板。<br><b>安装包即将开放下载，免费。感兴趣的话，点个 Star 鼓励我一下。</b></p>
+  <p class="lead">选一张部落冲突回放截图，认出整套阵型，再替你摆进游戏。目前只开放安卓平板。<br><b>免费，随便用。觉得有用，点个 Star 鼓励我一下。</b></p>
 
   <div class="cards">
     <section class="card">
-      <h2>先看操作指南</h2>
-      <p>安装包还没开放下载。登录后点仓库右上角的 <b>Watch</b> → <b>Custom</b>，勾上 <b>Releases</b>，放出来时会通知你。</p>
-      <a class="go main-go" id="get" data-to="" target="_blank" rel="noopener">打开操作指南</a>
+      <h2>下载安装包</h2>
+      <p>打开后找到 <b>Assets</b>，点名字以 <b>.apk</b> 结尾的那个。不用注册。要安卓 11 以上的平板。</p>
+      <a class="go main-go" id="get" data-to="/releases/latest" target="_blank" rel="noopener">去下载</a>
     </section>
     <section class="card" id="star">
       <h2 id="ask" aria-live="polite">点个 Star 鼓励我一下</h2>
@@ -74,8 +73,8 @@ const REPO = "yidijimao233/zhenyan";
       <text x="700" y="91" text-anchor="end" font-size="16" font-weight="600" fill="#a06c0c">点这里 →</text>
       <rect x="612" y="176" width="224" height="66" rx="7" fill="#fff" stroke="#3f6b4f" stroke-width="3"/>
       <text x="628" y="204" font-size="16" font-weight="600" fill="#1d2a22">Releases</text>
-      <text x="628" y="228" font-size="14" fill="#5d6b62">安装包以后放在这里</text>
-      <text x="724" y="270" text-anchor="middle" font-size="16" font-weight="600" fill="#3f6b4f">↑ 以后从这里下载</text>
+      <text x="628" y="228" font-size="14" fill="#5d6b62">最新版本，安装包在里面</text>
+      <text x="724" y="270" text-anchor="middle" font-size="16" font-weight="600" fill="#3f6b4f">↑ 下载从这里进</text>
     </svg>
     <figcaption>电脑上打开仓库的样子（示意图）。</figcaption>
   </figure>
@@ -85,10 +84,9 @@ const REPO = "yidijimao233/zhenyan";
 <script>
   const home = "https://github.com/" + REPO;
   document.querySelectorAll("[data-to]").forEach(a => { a.href = home + a.dataset.to; });
-  // 点了下载：下载页另开一页，这一页留着，请他顺手点个 Star。不点也照样能下
   document.getElementById("get").addEventListener("click", () => {
     document.body.classList.add("thanks");
-    document.getElementById("ask").textContent = "指南开好了，顺手点个 Star？";
+    document.getElementById("ask").textContent = "下载页开好了，顺手点个 Star？";
     document.getElementById("star").scrollIntoView({ block: "center" });
   });
   document.getElementById("plain").textContent = home;

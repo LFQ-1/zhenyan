@@ -1,0 +1,7 @@
+build/
+__pycache__/
+*.pyc
+.gradle/
+local.properties
+autoplace/run/
+*.apk

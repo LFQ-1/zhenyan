@@ -1,7 +1,7 @@
 # 来源和第三方许可
 
 - **训练数据**：检测模型的训练用到了 [Find This Base 的 “Clash of Clans” 数据集](https://universe.roboflow.com/find-this-base/clash-of-clans-vop4y)（Roboflow Universe，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），类别有改动。
-- **训练工具**：[Ultralytics YOLO](https://github.com/ultralytics/ultralytics)，AGPL-3.0。
+- **训练工具**：[Ultralytics YOLO](https://github.com/ultralytics/ultralytics)，AGPL-3.0。模型和本仓库因此也按 AGPL-3.0 发布。
 - **安装包里带的库**：
   - 安卓这边：AndroidX、Material Components、Kotlin 标准库和协程库、微软 1DS（Apache-2.0），ONNX Runtime（MIT），Chaquopy（MIT）。
   - Python 这边：Python 3.12（PSF-2.0）、NumPy（BSD-3-Clause）、Pillow（MIT-CMU）。
@@ -9,6 +9,6 @@
   - 还带着 setuptools（MIT）、pyelftools（公有领域），以及 bzip2 和 liblzma（许可见各自的项目）。
   - 以上不是全部，安装包里还有这些库自己带的依赖。
 - **遥测**：ONNX Runtime 自带微软的遥测代码（1DS）。应用没有申请联网权限，什么都发不出去。
-- **游戏画面**：截图、图标的版权属于 Supercell。
+- **游戏画面**：截图、图标的版权属于 Supercell，不在 AGPL-3.0 的授权范围里。
 
 This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: www.supercell.com/fan-content-policy.

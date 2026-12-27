@@ -4,7 +4,7 @@
 
 选一张部落冲突的回放截图，它认出每座建筑、每块城墙在哪一格。平板上还能替你把这套阵型摆进游戏的编辑画面。全程在本机算，不联网。
 
-**安装包即将开放下载，免费。感兴趣的话，点右上角的 ☆ Star 鼓励我一下。**
+**免费，随便用。觉得有用，点右上角的 ☆ Star 鼓励我一下。**
 
 ## 用之前先看
 
@@ -23,9 +23,9 @@
 
 ## 下载
 
-安装包还没开放下载，现在先放操作指南。
+到 [Releases](../../releases/latest) 页，在 Assets 里点名字以 `.apk` 结尾的那个。不用注册 GitHub。
 
-想第一时间知道：登录 GitHub，点右上角的 Watch → Custom，勾上 Releases，放出来时会通知你。
+现在是 0.4 测试版，用到北京时间 2027 年 1 月 3 日 20:00 为止，到时间自动停用，要换新版。应用不联网，有新版不会提醒。想收到通知：登录 GitHub，点右上角的 Watch → Custom，勾上 Releases。
 
 ## 能用在什么平板上
 
@@ -46,18 +46,18 @@
 
 ## 做到什么程度
 
-2026 年 12 月 27 日测的，套数还少，当个参考。
+2026 年 12 月 27 日测的，套数还少，这一版没有全部重测，当个参考。识别是在电脑上测的，摆阵是在平板上测的。
 
 | | 测了多少 | 结果 |
 |---|---|---|
 | 识别 | 13 张没换皮肤的回放截图 | 平均每张要改 0.31 座建筑、2.23 块城墙；最多的一张改 1 座、6 块 |
-| 稳定 | 国服 1 套 | 约 1 分半摆完。96 座建筑全对；摆上的 346 块城墙，340 块对，6 块在原图里被挡住，没法确认 |
-| 快速（测试中） | 国服 1 套，那之后更新过，没重测 | 约 1 分半摆完，漏了 1 座防空火箭，它自己说了，点“帮我修好”补上。补完 96 座建筑全对；城墙漏 1 块，11 块被挡住，没法确认 |
+| 稳定 | 国服 2 套 | 约 1 分钟和 1 分半摆完。一套 96 座建筑全对；另一套漏认 1 座法术塔，它自己说了，摆上的 95 座全对。两套各摆上 346 块城墙，都是 340 块对，6 块在原图里被挡住，没法确认 |
+| 快速（测试中） | 国服 1 套 | 约 1 分半摆完，漏了 1 座防空火箭，它自己说了，点“帮我修好”补上。补完 96 座建筑全对；城墙漏 1 块，11 块被挡住，没法确认 |
 | 国际服 | 1 套，游戏语言是中文 | 96 座建筑全对；摆上的 346 块城墙，337 块对，9 块被挡住，没法确认 |
 
-- 那 13 张图以前测过，不算全新的。被挡住大半的 6 座建筑没算。
+- 识别用的 13 张图不是全新的。被挡住大半的 6 座建筑没算。
 - 清明、水墨、皮影、青云、大秦这五套皮肤，只用 8 张平板截图试过，实战回放里还没考。别的皮肤容易认错。
-- 稳定和国际服那两套，都有 4 块城墙没认出来，它自己报了，要自己补。
+- 稳定两套和国际服那套，都有 4 块城墙没认出来，它自己报了，要自己补；还都有一对迫击炮对调了，它没说。
 - 识别认错的，摆上去也是错的。
 
 已知的毛病：
@@ -67,11 +67,23 @@
 - 空气炮的朝向、法术塔选的法术、旗上是哪位英雄，它不管，要自己调。
 - 改装过的迫击炮和普通的分不出，四面英雄旗也分不出是谁的，可能互相对调。
 
-开放下载以后，发现它说“摆好了”、实际却有不对的地方，请开一个 [Issue](../../issues)。截图里别人的名字先涂掉。
+发现它说“摆好了”、实际却有不对的地方，请开一个 [Issue](../../issues)。截图里别人的名字先涂掉。
+
+## 自己打包
+
+要准备 JDK 17、Android SDK 35、Gradle 8.9、Python 3.12。仓库要放在纯英文的路径下。
+
+```bash
+python tools/sync_android.py     # 拼出安卓工程，放在 build/app
+cd build/app
+gradle assembleDebug             # 要先设好 ANDROID_HOME
+```
+
+默认的 `python` 不是 3.12 时，用环境变量 `BUILD_PYTHON` 指明。自己打的包和下载页上的签名不同，要先卸载一个才能装另一个。
 
 ## 代码和许可
 
-源代码和安装包现在都没有公开，全部做完以后一起放。用到的数据、工具和库见 [NOTICE.md](NOTICE.md)。
+代码和模型按 [AGPL-3.0](LICENSE) 开源。你可以用、改、再发布，但再发布时也要按同样的许可公开源码。训练用的截图和标注没有公开，`coc_vision/detect/` 里的训练脚本要自己准备数据才能跑。用到的数据、工具和库见 [NOTICE.md](NOTICE.md)。
 
 ---
 
@@ -79,7 +91,7 @@
 
 **Zhenyan (阵眼)** reads a Clash of Clans replay screenshot and works out which tile every building and wall sits on. On a tablet it can also place that layout for you in the game's layout editor. Everything runs on your device, with no internet access.
 
-**The app will be available to download soon, for free. If you're interested, a ☆ Star at the top right would be a nice encouragement.**
+**It's free to use. If you find it useful, a ☆ Star at the top right would be a nice encouragement.**
 
 The app itself is only in Chinese for now, so buttons are shown below in Chinese with a translation.
 
@@ -98,9 +110,9 @@ This is an unofficial fan-made tool. It is not affiliated with or endorsed by Su
 
 ## Download
 
-The app is not available to download yet. For now this page is the user guide.
+Go to [Releases](../../releases/latest) and, under Assets, tap the file ending in `.apk`. You don't need a GitHub account.
 
-To hear when it is released, sign in to GitHub, choose Watch → Custom at the top right, and tick Releases.
+This is test version 0.4. It stops working at 20:00 Beijing time (UTC+8) on 3 January 2027, after which you will need a newer version. The app has no internet access, so it can't tell you about updates. To be notified, sign in to GitHub, choose Watch → Custom at the top right, and tick Releases.
 
 ## Supported tablets
 
@@ -121,18 +133,18 @@ To hear when it is released, sign in to GitHub, choose Watch → Custom at the t
 
 ## How well it works
 
-Tested on 27 December 2026. The number of tests is still small, so treat these as a rough guide.
+Tested on 27 December 2026. The number of tests is still small and not everything has been retested on this version, so treat these as a rough guide. Reading was tested on a computer; placement was tested on a tablet.
 
 | | Tested on | Result |
 |---|---|---|
 | Reading a layout | 13 replay screenshots without skins | On average 0.31 buildings and 2.23 walls to correct per screenshot; at worst 1 building and 6 walls |
-| Steady | 1 layout, Chinese version | Finished in about a minute and a half. All 96 buildings correct. Of 346 walls placed, 340 were correct and 6 could not be checked because they were hidden in the original |
-| Fast (in testing) | 1 layout, Chinese version; the app has been updated since and not retested | Finished in about a minute and a half. It missed 1 Air Defense, said so, and added it after “帮我修好” (Fix it for me) was tapped. All 96 buildings were then correct; 1 wall was missing and 11 could not be checked because they were hidden |
+| Steady | 2 layouts, Chinese version | Finished in about 1 minute and 1.5 minutes. In one, all 96 buildings were correct. In the other, it missed 1 Spell Tower and said so; the 95 buildings it placed were all correct. In each, of 346 walls placed, 340 were correct and 6 could not be checked because they were hidden in the original |
+| Fast (in testing) | 1 layout, Chinese version | Finished in about a minute and a half. It missed 1 Air Defense, said so, and added it after “帮我修好” (Fix it for me) was tapped. All 96 buildings were then correct; 1 wall was missing and 11 could not be checked because they were hidden |
 | International version | 1 layout, game set to Chinese | All 96 buildings correct. Of 346 walls placed, 337 were correct and 9 could not be checked because they were hidden |
 
-- Those 13 screenshots had been used in an earlier test, so they are not entirely new. Six buildings that were mostly hidden are not counted.
+- The 13 screenshots used for reading are not entirely new. Six buildings that were mostly hidden are not counted.
 - The five skin sets were tried on only 8 tablet screenshots, not on real battle replays. Other skins are often misread.
-- In both the Steady and international tests, 4 walls were not recognised. The app reported them, and you would need to add them yourself.
+- In both Steady tests and the international test, 4 walls were not recognised. The app reported them, and you would need to add them yourself. In all three, one pair of Mortars was also swapped, which the app did not mention.
 - If a building or wall is misread, it will be placed wrong too.
 
 Known issues:
@@ -142,8 +154,20 @@ Known issues:
 - It does not set the direction of Air Sweepers, the spell in a Spell Tower, or which hero is on a banner.
 - It can't tell a geared-up Mortar from a normal one, or the four hero banners apart, so these may be swapped.
 
-Once the download is open, if the app says “摆好了” (All done) but something is wrong, please open an [Issue](../../issues). Cover other players' names in your screenshots first.
+If the app says “摆好了” (All done) but something is wrong, please open an [Issue](../../issues). Cover other players' names in your screenshots first.
+
+## Building it yourself
+
+You need JDK 17, Android SDK 35, Gradle 8.9 and Python 3.12. Keep the repository in a path that contains only English characters.
+
+```bash
+python tools/sync_android.py     # assembles the Android project in build/app
+cd build/app
+gradle assembleDebug             # set ANDROID_HOME first
+```
+
+If your default `python` is not 3.12, point the `BUILD_PYTHON` environment variable at one that is. Your own build is signed with a different key from the released one, so uninstall one before installing the other.
 
 ## Code and licences
 
-Neither the source code nor the app is public yet. Both will be released together once everything is finished. The data, tools and libraries used are listed in [NOTICE.md](NOTICE.md) (in Chinese).
+The code and models are released under [AGPL-3.0](LICENSE). You may use, change and redistribute them, but anything you redistribute must also come with its source under the same licence. The screenshots and labels used for training are not public, so the training scripts in `coc_vision/detect/` only run with your own data. The data, tools and libraries used are listed in [NOTICE.md](NOTICE.md) (in Chinese).
