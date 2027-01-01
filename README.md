@@ -10,6 +10,28 @@
 
 *平板实机录屏，66 秒，没有声音。点图播放。*
 
+## 从字阵 JSON 摆放
+
+在安卓端点「导入字阵 JSON」，选择本机文件，核对大本营等级、建筑、墙和陷阱数量，再进入原来的摆阵确认流程。请使用可清空的阵型位，检查结果后手动保存。导入只读取坐标，不需要上传文件或运行截图识别。
+
+示例文件仅用于说明格式，不能作为完整阵型使用。
+
+```json
+{
+  "version": 1,
+  "grid_size": 44,
+  "town_hall_level": 19,
+  "buildings": [{"type": "town_hall", "tx": 10, "ty": 12}],
+  "walls": [[5, 6], [6, 6]],
+  "traps": [{"type": "bomb", "tx": 7, "ty": 8}]
+}
+```
+
+- 坐标从 0 开始，建筑、陷阱用占地起点。建筑类型沿用 `data/buildings.json`，陷阱类型见 `coc_vision/layout_import.py`。越界、重叠和未知类型会在摆放前拒绝。
+- 19 本优先使用原有建筑摆放流程，再处理其他蓝卡和陷阱。低本使用蓝卡匹配，实际可摆内容取决于账号库存、卡片外观与屏幕适配。截图识别的支持范围保持不变。
+- `autoplace/bluecards.npz` 保存类型名与蓝卡局部 RGB 特征。用 `python autoplace/bluecards.py 数据集.zip` 可从按「蓝卡数据集/类型名/图片.png」组织的样本重新生成。打包时运行原有的 `tools/sync_android.py` 同步代码和特征。
+- 测试命令为 `python -m unittest tools.test_layout_import` 和 `python -m unittest discover -s autoplace`。
+
 ## 用之前先看
 
 1. **有封号风险。** 游戏对脚本有限制，风险请自我把控。

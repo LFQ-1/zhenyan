@@ -85,6 +85,12 @@ CHINA = "com.tencent.tmgp.supercell.clashofclans"
 def _run(bridge, layout, out, game, mode):
     bridge.say("准备中"); import droid, main, nav, pad, view, place; view.begin()
     L = json.load(open(layout, encoding="utf-8")); out["猜的"] = guessed(L); B = L["buildings"]; W = [tuple(c[:2]) for c in L["walls"]]; p = out["手"] = droid.Droid(bridge); out["laps"] = laps = [["准备", 0]]; out["trouble"] = []; t = time.time()
+    imported = L.get("source") == "wall-json-v1"
+    if imported:
+        from layout_json import ImportedLayout, place_library, label
+        from coc_vision.layout_import import validate_layout
+        items, walls = validate_layout(L)
+        ImportedLayout.check_cards()
     n = nav.Nav(p, bridge.say); quick = mode == "fast"; out["模式"] = "快速" if quick else "稳定"
     while True:
         try: _enter(n, p, bridge, out, game); break
@@ -93,6 +99,16 @@ def _run(bridge, layout, out, game, mode):
             if not p.hit(): raise
             p.settle_down(edit=False)
     bridge.strict(True); laps.append(["进编辑画面", round(time.time() - t, 1)])
+    if imported:
+        session = ImportedLayout(resume=None, p=p)
+        bad, failed, uncertain = place_library(session, items, walls, L["town_hall_level"])
+        notes = [f"{label(b['type'])} ({b['tx']},{b['ty']})：{why}" for b, why in failed]
+        out.update({"未放": notes, "待核对": list(map(str, uncertain)), "未放墙": len(bad)})
+        lost = _lost(p)
+        out["ok"] = not (bad or failed or uncertain or lost)
+        out["text"] = (f"未放墙 {len(bad)}，未放建筑及陷阱 {len(failed)}，待核对 {len(uncertain)}。"
+                       + ("已离开编辑画面。" if lost else "") + "；".join(notes[:3]) + " 请检查后手动保存。")
+        return
     s, bad, left, odd, own, ring = quick and _fast(bridge, p, L, B, W, out) or _steady(bridge, p, B, W, out)
     out.update({"城墙没放好": [list(map(int, c)) for c in bad], "建筑没放上": [list(map(str, q)) for q in left], "建筑没放准": [list(map(str, q)) for q in odd], "摆阵用时": s.spent, "连核对用时": s.total})
     parts = _faults(s, p, L, W, bad, left, odd, ring); kinds = getattr(s, "kinds", {}); short = getattr(s, "wall_short", 0); away = [q for q in left if q[3] == "没放上"]; none = [q for q in left if q[3] != "没放上"]

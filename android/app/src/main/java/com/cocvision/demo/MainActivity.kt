@@ -58,11 +58,61 @@ class MainActivity : AppCompatActivity() {
         if (uri != null) startAlignment { copyUriToCache(uri) }
     }
 
+    private val pickLayout = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null || busy || expired()) return@registerForActivityResult
+        if (PlaceService.live?.working == true) {
+            binding.status.setText(R.string.place_busy)
+            return@registerForActivityResult
+        }
+        setBusy(true, "正在检查字阵坐标…")
+        binding.results.removeAllViews()
+        binding.alignPanel.visibility = View.GONE
+        binding.placePanel.visibility = View.GONE
+        layoutPath = ""
+        worker.execute {
+            try {
+                val text = requireNotNull(contentResolver.openInputStream(uri)).bufferedReader().use { reader ->
+                    val buf = CharArray(4096)
+                    val result = StringBuilder()
+                    while (true) {
+                        val n = reader.read(buf)
+                        if (n < 0) break
+                        require(result.length + n <= 2_000_000) { "文件过大" }
+                        result.append(buf, 0, n)
+                    }
+                    result.toString()
+                }
+                if (!Python.isStarted()) Python.start(AndroidPlatform(applicationContext))
+                val path = File(filesDir, "imported-layout.json").absolutePath
+                val module = Python.getInstance().getModule("coc_vision.layout_import")
+                val info = JSONObject(module.callAttr("import_layout", text, path).toString())
+                runOnUiThread {
+                    if (!isDestroyed) {
+                        layoutPath = path
+                        counted = info.getInt("count")
+                        val walls = info.getInt("walls")
+                        val traps = info.getInt("traps")
+                        setBusy(false, "${info.getInt("th")} 本 · $counted 座建筑 · $walls 段墙 · $traps 个陷阱")
+                        binding.realignButton.visibility = View.GONE
+                        binding.placePanel.visibility = View.VISIBLE
+                        binding.placeButton.isEnabled = cannot() == null
+                        cannot()?.let { binding.status.append("\n$it") }
+                    }
+                }
+            } catch (e: Exception) {
+                runOnUiThread { if (!isDestroyed) setBusy(false, "导入失败：${e.message?.take(140)}") }
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.importLayout.setOnClickListener {
+            if (!expired()) pickLayout.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+        }
         binding.pickButton.setOnClickListener { if (!expired()) pickImage.launch("image/*") }
         if (BuildConfig.EXPIRES > 0) binding.intro.text = getString(R.string.trial, lastDay()) + "\n\n" + binding.intro.text
         if (!expired()) mustRead()
@@ -293,6 +343,7 @@ class MainActivity : AppCompatActivity() {
         }
         binding.status.text = result.optString("summary") + String.format("（用时 %.1f 秒）", seconds)
 
+        binding.realignButton.visibility = View.VISIBLE
         layoutPath = result.optString("layout")
         counted = result.optInt("count", 101)
 
@@ -437,6 +488,7 @@ class MainActivity : AppCompatActivity() {
     private fun setBusy(busy: Boolean, message: String) {
         this.busy = busy
         binding.progress.visibility = if (busy) View.VISIBLE else View.GONE
+        binding.importLayout.isEnabled = !busy
         binding.pickButton.isEnabled = !busy
         binding.sampleButton.isEnabled = !busy
         binding.confirmButton.isEnabled = !busy

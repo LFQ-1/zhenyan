@@ -25,7 +25,7 @@ SKIP_DIRS = {"baseline"}
 DATA_FILES = ["buildings.json", "defense_ranges.csv", "anchors_findthisbase.json", "anchors_th19.json",
               "th19_max_counts.json", "building_colors_th19.json", "wall_context_th19.json",
               "wall_looks_th19.npz"]
-AUTOPLACE = ["audit.py", "build.py", "cam.py", "digits.py", "droid.py", "edges.py", "fast.py", "feel.py", "fill.py", "flow.py", "holes.py", "learn.py", "main.py", "nav.py",
+AUTOPLACE = ["bluecards.py", "bluecards.npz", "layout_json.py", "audit.py", "build.py", "cam.py", "digits.py", "droid.py", "edges.py", "fast.py", "feel.py", "fill.py", "flow.py", "holes.py", "learn.py", "main.py", "nav.py",
              "pad.py", "phone.py", "place.py", "quick.py", "screen.py", "split.py", "corner.py", "tray.py", "view.py", "icons.npz", "digits.npz"]
 AUTOPLACE_DIRS = ["refs", "nav"]
 SAMPLES = ["th19_05.jpg", "th19_03.jpg", "th19_01.jpg"]
