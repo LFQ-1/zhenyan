@@ -96,7 +96,8 @@ class MainActivity : AppCompatActivity() {
                         binding.realignButton.visibility = View.GONE
                         binding.placePanel.visibility = View.VISIBLE
                         binding.placeButton.isEnabled = cannot() == null
-                        cannot()?.let { binding.status.append("\n$it") }
+                        binding.modeGroup.visibility = View.GONE
+                        binding.modeHint.text = cannot() ?: "按文件坐标摆放，完成后请检查并手动保存。"
                     }
                 }
             } catch (e: Exception) {
@@ -343,6 +344,8 @@ class MainActivity : AppCompatActivity() {
         }
         binding.status.text = result.optString("summary") + String.format("（用时 %.1f 秒）", seconds)
 
+        binding.modeGroup.visibility = View.VISIBLE
+        showMode()
         binding.realignButton.visibility = View.VISIBLE
         layoutPath = result.optString("layout")
         counted = result.optInt("count", 101)
@@ -418,7 +421,7 @@ class MainActivity : AppCompatActivity() {
         if (service.working) { binding.status.setText(R.string.place_busy); return }
 
         if (counted < 90 && !sure) {
-            AlertDialog.Builder(this).setTitle(R.string.few_title).setMessage(getString(R.string.few, counted))
+            AlertDialog.Builder(this).setTitle(R.string.few_title).setMessage(if (binding.realignButton.visibility == View.GONE) "文件含 $counted 座建筑，确认要清空选中的阵型位并摆放吗？" else getString(R.string.few, counted))
                 .setPositiveButton(R.string.few_go) { _, _ -> askAndPlace(sure = true) }.setNegativeButton(R.string.cancel, null).show()
             return
         }
